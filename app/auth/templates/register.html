@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>register</title>
+    <style>
+        body{
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: aliceblue;
+            height: 100vh;
+        }
+        .login-con{
+            background-color: lavender;
+            border: 2px solid black;
+            padding: 30px;
+            width: 400px;
+            border-radius:10px;
+        }
+        h2{
+            text-align: center;
+        }
+        .form-g{
+            display: grid;
+            grid-template-columns:  140px 1fr;
+            margin-bottom: 20px;
+        }
+        
+        .btn-g{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        .radio-g{
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .radio-i {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .radio-i input[type="radio"] {
+            margin: 0;
+            cursor: pointer;
+            transform: scale(1.1); /* Slightly scales up the circle for better visibility */
+        }
+    </style>
+</head>
+<body>
+    <div class="login-con">
+        <h2>Register</h2>
+        <form method="POST" action="">
+            <div class="form-g">
+                <label for="user-name">User name(email) :</label>
+                <input type="text" name="user-name" id="user-name">
+            </div>
+            <div class="form-g" >
+                <label for="pass">Password :</label>
+                <input type="text" name="pass" id="pass">
+            </div>
+            <div class="form-g">
+                <label for="full-name">Full name :</label>
+                <input type="text" id="full-name" name="full-name">
+            </div>
+            <div class="form-g">
+                <p>User Type :</p>
+                <div class="radio-g">
+                    <label for="student">Student</label>
+                    <input class="radio-i" type="radio" id="student" name="user-type" value="student">
+                    <label for="examiner">Examiner</label>
+                    <input class="radio-i" type="radio" id="examiner" name="user-type" value="examiner">
+                </div>
+            </div>
+            <div class="form-g">
+                <label for="phone">Phone No :</label>
+                <input type="text" name="phone" id="phone">
+            </div>
+            <div class="form-g" >
+                <label for="dept">Department :</label>
+                <input type="text" name="dept" id="dept">
+            </div>
+            <div class="btn-g">
+                <button type="submit" class="reg-btn"  >Sign Up</button>
+                <a href="#" >Existing User ?</a>
+                
+            </div>
+            
+        </form>
+    </div>  
+</html>

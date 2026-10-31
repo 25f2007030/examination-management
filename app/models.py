@@ -5,7 +5,7 @@ class User(db.Model):
     name=db.Column(db.String(100), nullable=False)
     email=db.Column(db.String(120), nullable=False, unique=True)
     password=db.Column(db.String(200), nullable=False)
-    role = db.Column(db.String(20),nullable=False)
+    role= db.Column(db.String(20),nullable=False)
     __table_args__= (
         db.CheckConstraint(
             "role IN ('Admin', 'Examiner', 'Student')",name='check_user_role'

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center; /* Centers horizontally */
+            align-items: center;     /* Centers vertically */
+            height: 100vh;           /* Forces the body to fill the full viewport height */
+            background-color: #f4f7f6; 
+        }
+        .login-container{
+            background-color: lavender;
+            border: 2px solid #333333;
+            border-radius:20px ;
+            padding: 30px;
+            width: 400px;
+        }
+        h2{
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #333;
+            font-weight: 600;
+        }
+        .form-g  {
+            display: grid;
+            grid-template-columns: 140px 2fr;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .btn-g{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px;
+            gap: 15px;
+           
+        }
+        .login-btn{
+            background-color: rgb(0, 134, 216);
+            border-radius: 5px;
+            color: white;
+        }
+        a{
+            text-decoration: none;
+        }
+        .login-btn:hover{
+            background-color: blue;
+        }
+
+     
+        
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+            <form>
+                <div class="form-g">
+                    <label for="user-name">User name (email):</label>
+                    <input type="text" name="user-name" id="user-name">
+                </div>
+                <div class="form-g">
+                    <label for="password">Password :</label>
+                    <input type="password" name="password" id="password">
+                </div>
+                <div class="btn-g" >
+                     <button class="login-btn" type="submit">Login</button>
+                      <a href="#" class="new-user-link">New user?</a>
+                </div>
+            </form>
+    </div>
+    
+    
+</body>
+</html>
