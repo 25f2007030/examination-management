@@ -1,9 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>login</title>
+{% extends 'base.html'%}
+{% block titile %} login {% endblock %}
+    {% block extra_css %}
     <style>
         body {
             margin: 0;
@@ -56,11 +53,12 @@
      
         
     </style>
-</head>
-<body>
+    {% endblock%}
+
+{% block content %}
     <div class="login-container">
         <h2>Login</h2>
-            <form>
+            <form action="{{url_for('auth.home')}}">
                 <div class="form-g">
                     <label for="user-name">User name (email):</label>
                     <input type="text" name="user-name" id="user-name">
@@ -77,5 +75,4 @@
     </div>
     
     
-</body>
-</html>
+{% endblock %}
