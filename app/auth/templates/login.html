@@ -1,5 +1,5 @@
 {% extends 'base.html'%}
-{% block titile %} login {% endblock %}
+{% block title %} login {% endblock %}
     {% block extra_css %}
     <style>
        
@@ -11,7 +11,7 @@
             padding: 35px 30px;
             width: 100%;
             max-width: 420px;
-            margin: 50x auto;
+            margin: 50px auto;
         }
         .login-container h2{
             text-align: center;
@@ -35,11 +35,21 @@
             gap: 15px;
            
         }
-        .login-btn{
+        .form-g input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+        }
+        .login-btn {
             background-color: rgb(0, 134, 216);
+            border: none;
             border-radius: 5px;
             color: white;
+            padding: 8px 22px;
+            cursor: pointer;
         }
+
         a{
             text-decoration: none;
         }
