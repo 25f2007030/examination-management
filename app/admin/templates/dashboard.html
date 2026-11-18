@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+<!-- Inject Admin-specific links into the main navbar -->
+{% block nav_links %}
+  <li class="nav-item"><a class="nav-link active" href="#">Dashboard</a></li>
+  <li class="nav-item"><a class="nav-link" href="#">Students</a></li>
+  <li class="nav-item"><a class="nav-link" href="#">Examiners</a></li>
+{% endblock %}
+
+{% block content %}
+  <!-- Clean Page Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+    <div>
+      <h2 class="h3 mb-0 text-dark fw-bold">Admin Dashboard</h2>
+      <p class="text-muted small mb-0">Overview of system activity and management</p>
+    </div>
+    <a href="#" class="btn btn-primary btn-sm">+ Create New Exam</a>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm p-3">
+        <div class="card-body">
+          <h6 class="text-muted text-uppercase fw-semibold small">Total Students</h6>
+          <h2 class="fw-bold text-primary mb-0">1,240</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm p-3">
+        <div class="card-body">
+          <h6 class="text-muted text-uppercase fw-semibold small">Registered Examiners</h6>
+          <h2 class="fw-bold text-dark mb-0">48</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm p-3">
+        <div class="card-body">
+          <h6 class="text-muted text-uppercase fw-semibold small">Scheduled Exams</h6>
+          <h2 class="fw-bold text-warning mb-0">15</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

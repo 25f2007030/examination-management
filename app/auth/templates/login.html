@@ -2,22 +2,18 @@
 {% block titile %} login {% endblock %}
     {% block extra_css %}
     <style>
-        body {
-            margin: 0;
-            display: flex;
-            justify-content: center; /* Centers horizontally */
-            align-items: center;     /* Centers vertically */
-            height: 100vh;           /* Forces the body to fill the full viewport height */
-            background-color: #f4f7f6; 
-        }
+       
         .login-container{
             background-color: lavender;
             border: 2px solid #333333;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
             border-radius:20px ;
-            padding: 30px;
-            width: 400px;
+            padding: 35px 30px;
+            width: 100%;
+            max-width: 420px;
+            margin: 50x auto;
         }
-        h2{
+        .login-container h2{
             text-align: center;
             margin-top: 0;
             margin-bottom: 25px;
@@ -26,8 +22,9 @@
         }
         .form-g  {
             display: grid;
-            grid-template-columns: 140px 2fr;
+            grid-template-columns: 140px 1fr;
             align-items: center;
+            gap:10px;
             margin-bottom: 20px;
         }
         .btn-g{
@@ -58,7 +55,7 @@
 {% block content %}
     <div class="login-container">
         <h2>Login</h2>
-            <form action="{{url_for('auth.home')}}">
+            <form action="{{url_for('auth.home')}}" method="POST">
                 <div class="form-g">
                     <label for="user-name">User name (email):</label>
                     <input type="text" name="user-name" id="user-name">
@@ -69,7 +66,7 @@
                 </div>
                 <div class="btn-g" >
                      <button class="login-btn" type="submit">Login</button>
-                      <a href="#" class="new-user-link">New user?</a>
+                      <a href="{{url_for('auth.register')}}" class="new-user-link">New user?</a>
                 </div>
             </form>
     </div>
