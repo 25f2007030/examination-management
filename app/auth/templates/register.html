@@ -129,14 +129,17 @@
                     <input class="radio-i" type="radio" id="examiner" name="user-type" value="Examiner">
                 </div>
             </div>
-            <div class="form-g">
-                <label for="phone">Phone No :</label>
-                <input type="text" name="phone" id="phone">
+            <div id="examiner_fields" style="display: none;">
+                <div class="form-g">
+                <label for="qualification">Qualification :</label>
+                <input type="text" name="qualification" id="qualification">
             </div>
             <div class="form-g" >
-                <label for="dept">Department :</label>
-                <input type="text" name="dept" id="dept">
+                <label for="specialization">Specialization :</label>
+                <input type="text" name="specialization" id="specialization">
             </div>
+            </div>
+            
             <div class="btn-g">
                 <button type="submit" class="reg-btn"  >Sign Up</button>
                 <a href="{{url_for('auth.home')}}" >Existing User ?</a>
@@ -146,4 +149,20 @@
         </form>
     </div>  
 
+{% endblock %}
+{% block scripts %}
+<script>
+    const roles = document.getElementsByName('user-type');
+    const examinerFields = document.getElementById('examiner_fields');
+    roles.forEach(function(role){
+        role.addEventListener('change', function() { //#Whenever the user changes the selected role, execute this function."
+        if (this.value === 'Examiner') {
+            examinerFields.style.display = 'block';
+        } 
+        else {
+            examinerFields.style.display = 'none';
+        }
+    });
+ }) ;
+</script>
 {% endblock %}

@@ -1,4 +1,7 @@
 from app import db
+exam_examiner=db.Table('exam_examiner',
+                       db.Column('exam_id',db.Integer,db.ForeignKey('examination.id'), primary_key=True),
+                       db.Column('examiner_profile_id',db.Integer,db.ForeignKey('examiner_profile.id'), primary_key=True))
 
 class User(db.Model):
     id=db.Column(db.Integer, primary_key=True )
@@ -17,13 +20,36 @@ class Examination(db.Model):
     course_id=db.Column(db.Integer, db.ForeignKey('course.id'), nullable=False)
     title=db.Column(db.String(120), nullable=False, unique=True)
     description=db.Column(db.String(200))
+    exam_type=db.Column(db.String(100))
     duration = db.Column(db.Integer , nullable=False)
+    sc_sd=db.Column(db.Date)
+    sc_ed=db.Column(db.Date)
+    sb_sd=db.Column(db.Date)
+    sb_ed=db.Column(db.Date)
     total_marks=db.Column(db.Integer, nullable=False) 
+    is_active = db.Column(db.Boolean, default=True, nullable=False)
+    slots=db.relationship('ExaminationSlot', backref='examination',lazy=True,cascade='all,delete-orphan')
+    rubrics=db.relationship('ExaminationRubric',backref='examination',lazy=True,cascade='all,delete-orphan')
+    assigned_examiners = db.relationship(
+    'ExaminerProfile',
+    secondary=exam_examiner,
+    backref='assigned_examinations'
+)
+    
+    
 
 class Course(db.Model):
     id=db.Column(db.Integer, primary_key=True )
     name=db.Column(db.String(120), nullable=False)
+    course_code=db.Column(db.String(20),nullable=False,unique=True)
     description=db.Column(db.String(200))
+    is_active = db.Column(db.Boolean, default=True, nullable=False)
+    examinations = db.relationship(
+    'Examination',
+    backref='course',
+    lazy=True,
+    cascade='all,delete-orphan'
+)
 
 
 class ExaminerProfile(db.Model):
@@ -34,7 +60,11 @@ class ExaminerProfile(db.Model):
         nullable=False,unique=True
         )
     qualification=db.Column(db.String(120))
+
     specialization=db.Column(db.String(120))
+    is_approved = db.Column(db.Boolean, default=False, nullable=False)
+    is_active = db.Column(db.Boolean, default=True, nullable=False) 
+    
 
 
 
@@ -53,10 +83,10 @@ class Booking(db.Model):
         nullable=False
     )
 
-    booking_time = db.Column(
-        db.DateTime,
+    booking_date = db.Column(
+        db.Date,
         nullable=False,
-        default=db.func.current_timestamp()
+        default=db.func.current_date()
     )
 
     status = db.Column(
@@ -64,6 +94,7 @@ class Booking(db.Model):
         nullable=False,
         default="Booked"
     )
+    __table_args__=(db.UniqueConstraint('student_id','slot_id',name='unique_booking'),)
 
 class ExaminationRubric(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -105,4 +136,6 @@ class ExaminationSlot(db.Model):
         db.Integer,
         nullable=False,
         default=1
-    )
+        )
+    bookings=db.relationship('Booking',backref='slot',lazy=True,cascade='all,delete-orphan')
+    

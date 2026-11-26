@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %} Create Rubric {% endblock%}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h4>Create a Rubric</h4>
+         <p>Examination: {{ exam.title }}</p>
+    <p>Total Marks: {{ exam.total_marks }}</p>
+
+    </div>
+    
+        <div class="card-body">
+        <form action="{{url_for('admin.create_rubric',eid=exam.id)}}" method="POST">
+            <div class="mb-3">
+                <label for="criterion" class="form-label">Criterion</label>
+                <input type="text" class="form-control" name="criterion">
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <input type="text" class="form-control" name="description">
+            </div>
+            <div class="mb-3">
+                <label for="mm" class="form-label">Max-Marks</label>
+                <input type="number" class="form-control" name="mm">
+            </div>
+            <div> 
+                <button class="btn btn-primary " type="submit">
+                    Create 
+                </button>
+            </div>
+            
+            
+        </form>
+
+    </div>
+    
+    
+</div>
+
+{% endblock %}

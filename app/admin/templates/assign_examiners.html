@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %} Assign Examiners {% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header py-0 mb-3">
+        <h3>Assign Examines </h3>
+        <p class="text-muted ">Examination {{ exam.title }}</p>
+    </div>
+    <div class="card-body">
+        <form action="{{url_for('admin.assign_examiners',eid=exam.id)}}" method="POST">
+            {% for profile,user in examiners %}
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="examiners" value="{{profile.id}}" id="examiner{{profile.id}}" 
+                {% if profile in exam.assigned_examiners %} checked {% endif %}>
+                <label for="examiner{{profile.id}}" class="form-check-label">
+                    <strong>{{user.name}}</strong>
+                    <br>
+                    <small class="text-muted">
+                        {{ user.email }}|
+                        {{ profile.qualification }}|
+                        {{profile.specialization}}
+
+                    </small>
+                </label>
+            </div>
+            {% else %}
+            <p class="text-muted">No approved and active examiners available.</p>
+            {% endfor %}
+            <button type="submit" class="btn btn-outline-primary">Assign</button>
+            <a href="{{ url_for('admin.exams') }}" class="btn btn-secondary">Cancel</a>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}

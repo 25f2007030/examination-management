@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %} Students  {% endblock %}
+
+{% block content %}
+<div class="card ">
+    <div class="card-header text-white bg-info mb-3">
+        <h2>All Students</h2>
+        <p class="text-muted">Total Students: {{ students|length }}</p>
+    </div>
+    <div class="card-body  p-0">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in students %}
+                    <tr>
+                        <td>{{ s.id}}</td>
+                        <td>{{ s.name }}</td>
+                        <td>{{ s.email}}</td>
+                        <td></td>
+                    </tr>
+                    
+                    {% else %}
+                    <tr>
+                        <td class="text-center text-muted" colspan="4">
+                             No Students Registered Yet
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

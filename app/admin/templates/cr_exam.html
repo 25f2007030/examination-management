@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Examination{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">Create Examination</h5>
+    </div>
+
+    <div class="card-body">
+
+        <form action="{{ url_for('admin.create_exam') }}" method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Course</label>
+                <select name="course_id" class="form-select" required>
+                    <option value="">Select Course</option>
+                    {% for c in courses %}
+                    <option value="{{ c.id }}">{{ c.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Examination Title</label>
+                <input type="text" name="title" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="type" class="form-label">Exam Type</label>
+                <input type="text" class="form-control" name="type">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Duration (minutes)</label>
+                <input type="number" name="duration" class="form-control" min="1" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Total Marks</label>
+                <input type="number" name="total_marks" class="form-control" min="1" required>
+
+            </div>
+            <div class="mb-3">
+                <label for="sc_sd" class="form-label">Slot Creation Start Date</label>
+                <input type="date" class="from-control" name="sc_sd">
+            </div>
+            <div class="mb-3">
+                <label for="sc_ed" class="form-label">Slot Creation End Date</label>
+                <input type="date" class="from-control" name="sc_ed">
+            </div>
+            <div class="mb-3">
+                <label for="sb_sd" class="form-label">Slot Booking Start Date</label>
+                <input type="date" class="from-control" name="sb_sd">
+            </div>
+            <div class="mb-3">
+                <label for="sb_ed" class="form-label">Slot Booking End Date</label>
+                <input type="date" class="from-control" name="sb_ed">
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select name="is_active" class="form-select">
+                    <option value="True" selected>Active</option>
+                    <option value="False">Inactive</option>
+                </select>
+            </div>
+            
+
+            <button type="submit" class="btn btn-primary">Create Examination</button>
+
+            <a href="{{ url_for('admin.exams') }}" class="btn btn-secondary">Cancel</a>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

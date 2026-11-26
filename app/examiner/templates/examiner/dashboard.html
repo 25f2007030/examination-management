@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+    <div>
+        <h2 class="h3 mb-0 text-dark fw-bold">Examiner Dashboard</h2>
+        <h4 class="text-dark mb-0"> Welcome {{ examiner.name }}</h4>
+        <p class="text-muted small mb-0">Overview of all Exams and Slots</p>
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-3">
+            <div class="card-body">
+                <h3>Assigned Exams</h3>
+                <h5>{{ exams|length }}</h5>
+            </div>
+        </div>
+
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-3">
+            <div class="card-body">
+                <h3>Total Slots</h3>
+                <h5></h5>
+            </div>
+        </div>
+
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-3">
+            <div class="card-body">
+                <h3>Total Bookings</h3>
+                <h5></h5>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
