@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %} Create Slots{% endblock %}
+{% block content %}
+<div>
+    <h2>Create a slot </h2>
+    <p>Examination {{ exam.title }}</p>
+    <p>Exam to be held after {{ exam.sb_ed }}</p>
+</div>
+<div>
+    <form action="#" method="POST">
+        <div class="mb-3">
+            <label  class="form-label" for="date">Slot Date</label>
+        <input class="form-control"  type="date" name="date" id="date" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="stime">Start Time</label>
+        <input  class="form-control" type="time" name="stime" id="stime" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="etime">End Time</label>
+        <input class="form-control" type="time" name="etime" id="etime" required>
+        </div>
+        <div class="mb-3">
+             <label class="form-label" for="capacity">Capacity</label>
+        <input class="form-control" type="number" name="capacity" id="capacity" min="1" required>
+
+        </div>
+        <button type="submit" class="btn btn-primary">Create</button>
+        <a href="{{url_for('examiner.assigned_exams')}}">Cancel</a>
+       
+    </form>
+</div>
+
+
+
+{% endblock %}

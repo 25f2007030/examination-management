@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Examiner Profile{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card shadow border-0">
+
+                <!-- Header -->
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0">Update Details</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <h4 class="text-center mb-4">
+                        Hello, {{ examiner[0].name }}
+                    </h4>
+
+                    <hr>
+                    <form action="/examiner/update" method="POST">
+                        <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary"><label for="email">Email:</label></div>
+                            <div class="col-7"><input name="email" type="email"  value="{{examiner.email}}" required></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary"><label for="qua">Qualification:</label></div>
+                            <div class="col-7"><input type="text" name="qua" required></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary"><label for="spe">Specialization:</label></div>
+                            <div class="col-7"><input type="text" name="spe" required></div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    
+
+                    <div class="mb-3">
+                        <div class="row align-items-center">
+                            <div class="col-5 fw-semibold text-secondary"><label for="status">Update Status</label></div>
+                            <div class="col-7">
+                                <select name="status" id="status">
+                                    <option value="True">Active</option>
+                                    <option value="False">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Update Button -->
+                    <div class="text-center mt-4">
+                        <button  type="submit" class="btn btn-primary px-4">
+                            Update Profile
+                        </button>
+                    </div>
+
+                    </form>
+                    <!-- Examiner Information -->
+                    
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

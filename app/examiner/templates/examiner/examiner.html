@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Examiner Profile{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card shadow border-0">
+
+                <!-- Header -->
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0">Examiner Details</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <h4 class="text-center mb-4">
+                        Hello, {{ examiner[0].name }}
+                    </h4>
+
+                    <hr>
+
+                    <!-- Examiner Information -->
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary">Email</div>
+                            <div class="col-7">{{ examiner[0].email }}</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary">Qualification</div>
+                            <div class="col-7">{{ examiner[1].qualification }}</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary">Specialization</div>
+                            <div class="col-7">{{ examiner[1].specialization }}</div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Account Status -->
+                    <div class="mb-3">
+                        <div class="row align-items-center">
+                            <div class="col-5 fw-semibold text-secondary">Approval Status</div>
+                            <div class="col-7">
+                                {% if examiner[1].is_approved %}
+                                    <span class="badge bg-success">Approved</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Not Approved</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="row align-items-center">
+                            <div class="col-5 fw-semibold text-secondary">Account Status</div>
+                            <div class="col-7">
+                                {% if examiner[1].is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Inactive</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Update Button -->
+                    <div class="text-center mt-4">
+                        <a href="/examiner/update" class="btn btn-primary px-4">
+                            Update Profile
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

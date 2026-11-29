@@ -18,8 +18,7 @@ def role_required(role):
             if 'uid' not in session:
                 flash('Please login first.', 'warning')
                 return redirect(url_for('auth.login'))
-            print("Session role:", session.get('role'))
-            print("Required role:", role)
+            
             if session.get('role') != role:
                 flash('You are not authorized to access this page.', 'danger')
                 return redirect(url_for('auth.login'))

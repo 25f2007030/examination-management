@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+
+{% block title %} Assigned Exams {% endblock %}
+{% block content %}     
+<div class="card">
+    <div class="card-header">
+        <h3 class="text-dark fw-bold mb-0"> All Exams Assigned to You </h3>
+    <p class="text-muted small "> Please work on the slots</p>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-items-centre mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>SL</th>
+                        <th>Title</th>
+                        <th>Exam Type</th>
+                        <th>Duration</th>
+                        <th>Slot Creation Start Date</th>
+                        <th>Slot Creation End Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                
+                <tbody>
+                    {% for e in exams %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ e.title }}</td>
+                        <td>{{ e.exam_type }}</td>
+                        <td>{{ e.duration }}</td>
+                        <td>{{ e.sc_sd }}</td>
+                        <td>{{ e.sc_ed}}</td>
+                        <td><a href="{{url_for('examiner.create_slots',eid=e.id)}}" class="btn btn-outline-primary btn-sm">Create Slots</a></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7">No Exams Assigned Yet</td>
+                    </tr>
+                     {% endfor %}
+                </tbody>
+
+               
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

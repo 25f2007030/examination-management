@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %} student dashboard {% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+    <h2 class="text-dark fw-bold h3">Student Dashboard</h2>
+    <h4 class="text-dark fw-semibold">
+        Welcome {{ student.name }}
+    </h4> 
+</div>
+<div class="row g-3">
+    <div class="col-md-3">
+        <a href="#" class="text-decoration-none">
+        <div class="card border-0 shadow-sm p-3">
+            <div class="card-body">
+                <h3 class="text-muted text-uppercase fw-semibold small">
+                    Available Exams </h3>
+                <h5 class="fw-bold text-primary mb-0"></h5>
+            </div>
+        </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="#" class="text-decoration-none">
+        <div class="card border-0 shadow-sm p-3">
+            <div class="card-body">
+                <h3 class="text-muted text-uppercase fw-semibold small">
+                    My Booking </h3>
+                <h5 class="fw-bold text-primary mb-0"></h5>
+            </div>
+        </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="#" class="text-decoration-none">
+        <div class="card border-0 shadow-sm p-3">
+            <div class="card-body">
+                <h3 class="text-muted text-uppercase fw-semibold small">
+                    Exams History </h3>
+                <h5 class="fw-bold text-primary mb-0"></h5>
+            </div>
+        </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="#" class="text-decoration-none">
+        <div class="card border-0 shadow-sm p-3">
+            <div class="card-body">
+                <h3 class="text-muted text-uppercase fw-semibold small">
+                    View Results </h3>
+                <h5 class="fw-bold text-primary mb-0"></h5>
+            </div>
+        </div>
+        </a>
+    </div>
+</div>
+
+{% endblock %}
