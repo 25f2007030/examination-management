@@ -1,5 +1,10 @@
 {% extends 'base.html' %}
 {% block title %}Create Course {% endblock %}
+{% block nav_links %}
+  <li class="nav-item"><a class="nav-link active" href="{{url_for('admin.courses')}}">Back</a></li>
+  
+{% endblock %}
+
 {% block content %}
 <div class="card">
     <h5 class="mb-0">Create Course</h5>

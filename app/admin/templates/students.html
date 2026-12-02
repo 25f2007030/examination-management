@@ -1,15 +1,21 @@
 {% extends 'base.html' %}
 {% block title %} Students  {% endblock %}
+{% block nav_links %}
+  <li class="nav-item"><a class="nav-link active" href="#">Dashboard</a></li>
+  <li class="nav-item"><a class="nav-link active" href="{{url_for('admin.courses')}}">Courses</a></li>
+
+  <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.exams')}}">Exams</a></li>
+{% endblock %}
 
 {% block content %}
 <div class="card ">
-    <div class="card-header text-white bg-info mb-3">
-        <h2>All Students</h2>
-        <p class="text-muted">Total Students: {{ students|length }}</p>
+    <div class="card-header text-white bg-info mb-3 align-itmes-center">
+        <h2 class=" fw-bold text-center">All Students</h2>
+        <p class="text-muted fw-semibold text-center">Total Students: {{ students|length }}</p>
     </div>
     <div class="card-body  p-0">
         <div class="table-responsive">
-            <table class="table table-bordered table-striped align-middle mb-0">
+            <table class="table table-bordered table-hover table-striped align-middle mb-0">
                 <thead class="table-light">
                     <tr>
                         <th>ID</th>
@@ -21,10 +27,14 @@
                 <tbody>
                     {% for s in students %}
                     <tr>
-                        <td>{{ s.id}}</td>
+                        <td>{{loop.index}}</td>
                         <td>{{ s.name }}</td>
                         <td>{{ s.email}}</td>
-                        <td></td>
+                        <td>
+                            <form action="{{url_for('admin.delete_student',uid=s.id)}}" method="POST">
+                                <button class="btn btn-warning" type="submit" onclick="return confirm('Are you sure about deleting this student?')">Delete</button>
+                            </form>
+                        </td>
                     </tr>
                     
                     {% else %}

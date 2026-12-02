@@ -15,7 +15,9 @@ def dashboard():
     examiners=User.query.filter_by(role='Examiner').all()
     exams=Examination.query.filter_by(is_active=True).all()
     courses=Course.query.filter_by(is_active=True).all()
-    return render_template('dashboard.html' ,examiners=examiners,students=students,exams=exams,courses=courses)
+    slots=ExaminationSlot.query.all()
+    bookings=Booking.query.all()
+    return render_template('dashboard.html' ,examiners=examiners,students=students,exams=exams,courses=courses,slots=slots,bookings=bookings)
 
 
 @admin_bp.route('/courses')
@@ -67,9 +69,11 @@ def create_exam():
         d3=datetime.strptime(sbsd,'%Y-%m-%d').date()
         sbed=request.form.get('sb_ed')
         d4=datetime.strptime(sbed,'%Y-%m-%d').date()
-        if d1<=d2 and  d2<d3 and d3<=d4:
-
-
+        existing_exam=Examination.query.filter_by(course_id=cid,title=title)
+        if existing_exam:
+            flash('This Exam for the selected course already exists','danger')
+            return redirect(url_for('admin.exams'))
+        if d1<=d2 and  d2<=d3 and d3<=d4:
             exam=Examination(course_id=cid,title=title,exam_type=exam_type,description=description,duration=duration,total_marks=total_marks,sc_sd=d1,sc_ed=d2,sb_sd=d3,sb_ed=d4)
             db.session.add(exam)
             db.session.commit()
@@ -80,6 +84,24 @@ def create_exam():
             return redirect(url_for('admin.create_exam'))            
     courses=Course.query.all()
     return render_template('cr_exam.html',courses=courses)
+
+@admin_bp.route('/edit/exam/<int:eid>',methods=['GET','POST'])
+@admin_required
+def edit_exam(eid):
+    exam=Examination.query.get_or_404(eid)
+    if request.method=='POST':
+        exam.description=request.form.get('des')
+        exam.duration=request.form.get('duration')
+        exam.sc_sd=datetime.strptime(request.form.get('scsd'),'%Y-%m-%d').date()
+        exam.sc_ed=datetime.strptime(request.form.get('sced'),'%Y-%m-%d').date()
+        exam.sb_sd=datetime.strptime(request.form.get('sbsd'),'%Y-%m-%d').date()
+        exam.sb_ed=datetime.strptime(request.form.get('sbed'),'%Y-%m-%d').date()
+        exam.total_marks=request.form.get('marks')
+        exam.is_active=request.form.get('status')=='True'
+        db.session.commit()
+        return redirect(url_for('admin.exams'))
+    return render_template('edit_exam.html',exam=exam)
+
 
 @admin_bp.route('/exams/delete/<int:eid>',methods=['POST'])
 @admin_required
@@ -252,7 +274,7 @@ def bookings():
     bookings = db.session.query(
             Booking, Student, ExaminationSlot, Examination, Examiner
             ).join(
-                User, Booking.student_id == Student.id
+                Student, Booking.student_id == Student.id
             ).join(
                 ExaminationSlot, Booking.slot_id == ExaminationSlot.id
             ).join(
@@ -262,3 +284,21 @@ def bookings():
                 ).all()
 
     return render_template('bookings.html',bookings=bookings)
+
+
+
+@admin_bp.route('slot/bookings/<int:sid>')
+@admin_required
+def slot_booking(sid):
+    slot=ExaminationSlot.query.get_or_404(sid)
+    bookings=slot.bookings
+    return render_template('slot_bookings.html',bookings=bookings)
+
+
+@admin_bp.route('/delete/student/<int:uid>',methods=['POST'])
+@admin_required
+def delete_student(uid):
+    student=User.query.get_or_404(uid)
+    db.session.delete(student)
+    db.session.commit()
+    return redirect(url_for('admin.students'))

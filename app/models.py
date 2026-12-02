@@ -18,7 +18,7 @@ class User(db.Model):
 class Examination(db.Model):
     id=db.Column(db.Integer, primary_key=True )
     course_id=db.Column(db.Integer, db.ForeignKey('course.id'), nullable=False)
-    title=db.Column(db.String(120), nullable=False, unique=True)
+    title=db.Column(db.String(120), nullable=False)
     description=db.Column(db.String(200))
     exam_type=db.Column(db.String(100))
     duration = db.Column(db.Integer , nullable=False)
@@ -27,7 +27,7 @@ class Examination(db.Model):
     sb_sd=db.Column(db.Date)
     sb_ed=db.Column(db.Date)
     total_marks=db.Column(db.Integer, nullable=False) 
-    is_active = db.Column(db.Boolean, default=True, nullable=False)
+    is_active= db.Column(db.Boolean, default=True, nullable=False)
     slots=db.relationship('ExaminationSlot', backref='examination',lazy=True,cascade='all,delete-orphan')
     rubrics=db.relationship('ExaminationRubric',backref='examination',lazy=True,cascade='all,delete-orphan')
     assigned_examiners = db.relationship(
@@ -35,6 +35,7 @@ class Examination(db.Model):
     secondary=exam_examiner,
     backref='assigned_examinations'
 )
+    __table_args__=(db.UniqueConstraint('course_id','title',name='unique_exam_per_course'),)
     
     
 
@@ -94,6 +95,10 @@ class Booking(db.Model):
         nullable=False,
         default="Booked"
     )
+    student = db.relationship(
+    'User',
+    backref=db.backref('bookings', cascade='all, delete-orphan')
+)
     __table_args__=(db.UniqueConstraint('student_id','slot_id',name='unique_booking'),)
 
 class ExaminationRubric(db.Model):
@@ -138,4 +143,5 @@ class ExaminationSlot(db.Model):
         default=1
         )
     bookings=db.relationship('Booking',backref='slot',lazy=True,cascade='all,delete-orphan')
+    examiner = db.relationship('User', foreign_keys=[examiner_id])
     

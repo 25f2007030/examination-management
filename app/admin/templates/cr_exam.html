@@ -1,6 +1,11 @@
 {% extends 'base.html' %}
 
 {% block title %}Create Examination{% endblock %}
+{% block nav_links %}
+  
+  <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.exams')}}">Back to Exams</a></li>
+{% endblock %}
+
 
 {% block content %}
 

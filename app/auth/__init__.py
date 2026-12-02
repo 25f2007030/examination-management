@@ -10,7 +10,7 @@ def home():
     if session['role']=='Admin':
         return redirect(url_for('admin.dashboard'))
     elif session['role']=='Student':
-        pass
+        return redirect(url_for('student.dashboard'))
     elif session['role']=='Examiner':
         return redirect(url_for('examiner.dashboard'))
     session.clear()

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Bookings{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header mb-3">
+        <h3 class="text-center text-dark fw-bold mb-3 "> Your Bookkings</h3>
+        <p class="text-center text-muted ">List of all bookings done by you !</p>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>SL No</th>
+                        <th>Exam Name</th>
+                        <th>Booking Date</th>
+                        <th>Slot Date</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Status</th>
+                        <th>Actions </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b,s in booked_slots %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ s.examination.title }}</td>
+                        <td>{{ b.booking_date }}</td>
+                        <td>{{ s.date }}</td>
+                        <td>{{ s.start_time }}</td>
+                        <td>{{ s.end_time }}</td>
+                        <td>{{ s.status }}</td>
+                        <td>will add btn for changing between cancel booked and completed maybe</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No Bookings done yet</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

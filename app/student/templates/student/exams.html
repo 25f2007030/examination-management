@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %} Create Slots{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>All Available Exams at present  </h2>
+        
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">SL No</th>
+                        <th scope="col">Exam Name</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">Exam Type</th>
+                        <th scope="col">Duration</th>
+                        <th scope="col">Total Marks</th>
+                        <th scope="col">Slot Booking Last Date</th>
+                        <th scope="col">View/Book Slots</th>
+                    </tr>
+                    {% for e in available_exams %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ e.title }}</td>
+                        <td>{{ e.description }}</td>
+                        <td>{{ e.exam_type }}</td>
+                        <td>{{ e.duration }}</td>
+                        <td>{{ e.total_marks }}</td>
+                        <td>{{ e.sb_ed }}</td>
+                        <td>
+                            <a href="{{url_for('student.book_slots',eid=e.id)}}" class="btn btn-outline-primary">Slots</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No Available Exams</td>
+                    </tr>
+                    {% endfor %}
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

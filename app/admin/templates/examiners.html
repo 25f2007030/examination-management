@@ -1,9 +1,18 @@
 {% extends 'base.html' %}
 {% block title %} All Examiners {% endblock %}
+{% block nav_links %}
+  <li class="nav-item"><a class="nav-link active" href="#">Dashboard</a></li>
+  <li class="nav-item"><a class="nav-link active" href="{{url_for('admin.courses')}}">Courses</a></li>
+  <li class="nav-item"><a class="nav-link" href="{{url_for('admin.students')}}">Students</a></li>
+  <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.exams')}}">Exams</a></li>
+{% endblock %}
 
 {% block content %}
-<div class="card-header mb-3">
-    <a href="{{url_for('admin.create_examiner')}}" class="btn bg-primary text-white">New Examiner</a>
+<div class="d-flex align-items-center justify-content-between card-header mb-3 pb-2">
+    <div>
+        <h3 class="text-dark fw-bold mb-0">List of all Registered Examiners</h3>
+    </div>
+    <a href="{{url_for('admin.create_examiner')}}" class="btn btn-primary text-white">New Examiner</a>
 </div>
 <div class="card-body p-0">
     <div class="table-responsive">
@@ -22,7 +31,7 @@
             <tbody>
                 {% for u,e in examiners%}
                 <tr>
-                    <td>{{ u.id }}</td>
+                    <td>{{ loop.index }}</td>
                     <td>{{ u.name }}</td>
                     <td>{{ e.qualification }}</td>
                     <td>{{ e.specialization }}</td>

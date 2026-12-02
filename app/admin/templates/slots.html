@@ -2,11 +2,18 @@
 
 {% block title %} Slots {% endblock %}
 
+{% block nav_links %}
+  <li class="nav-item"><a class="nav-link active" href="#">Dashboard</a></li>
+  <li class="nav-item"><a class="nav-link active" href="{{url_for('admin.courses')}}">Courses</a></li>
+  <li class="nav-item"><a class="nav-link" href="{{url_for('admin.students')}}">Students</a></li>
+  <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.exams')}}">Exams</a></li>
+{% endblock %}
 
 {% block content %}
 <div class="card">
     <div class="card-header mb-3">
-        <h2>All Examination Slots</h2>
+        <h2 class="h3 text-dark fw-bold">All Examination Slots</h2>
+        <p class="text-muted fw-medium">List of all created Slots</p>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -21,12 +28,13 @@
                         <th scope="col">End Time</th>
                         <th scope="col">Capacity</th>
                         <th scope="col">Bookings</th>
+                        <th scope="col">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for slot,exam,user in slots %}
                     <tr>
-                        <td>{{ slot.id}}</td>
+                        <td>{{ loop.index }}</td>
                         <td>{{ exam.title }}</td>
                         <td>{{ user.name }}</td>
                         <td>{{ slot.date }}</td>
@@ -34,10 +42,31 @@
                         <td>{{ slot.end_time }}</td>
                         <td>{{ slot.capacity }}</td>
                         <td>{{ slot.bookings|length }}</td>
+                        <td>
+                            <div class="dropdown">
+                                <button class="btn btn-primary btn-sm dropdown-toggle" type="button" 
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Actions
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="" class="dropdown-item">Edit Slot</a>
+                                </li>
+                                <li>
+                                    <a  href="" class="dropdown-item text-danger">Delete Slot</a>
+                                </li>
+                                <li>
+                                    <a href="{{url_for('admin.slot_booking',sid=slot.id)}}" class="dropdown-item text-primary">All Bookings</a>
+                                </li>
+                            </ul>
+                            </div>
+                           
+                        </td>
                     </tr>
                     {% else %}
                     <tr>
-                        <td  class='text-muted' colspan="8"> No slots created yet </td>
+                        <td  class='text-muted text-center' colspan="9"> No slots created yet </td>
                     </tr>
                     {% endfor %}
                 </tbody>

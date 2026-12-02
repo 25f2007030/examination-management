@@ -106,3 +106,34 @@ def all_slots():
 
 
     return render_template('examiner/all_slots.html', eslots=eslots)
+
+
+@examiner_bp.route('/slot/delete/<int:sid>',methods=['POST'])
+@examiner_required
+def delete_slot(sid):
+    slot=ExaminationSlot.query.get_or_404(sid)
+    t=date.today()
+    if slot.examination.sb_sd<=t<=slot.examination.sb_ed:
+        flash('Slot Booking has started, cannot delete slots now','danger')
+        return redirect('examiner.all_slots')
+    db.session.delete(slot)
+    db.session.commit()
+    return redirect(url_for('examiner.all_slots'))
+
+
+@examiner_bp.route('/edit/slot/<int:sid>',methods=['GET',"POST"])
+@examiner_required
+def edit_slot(sid):
+    slot=ExaminationSlot.query.get_or_404(sid)
+    t=date.today()
+    if slot.examination.sb_sd<=t<=slot.examination.sb_ed:
+        flash('Slot Booking has started, cannot delete slots now','danger')
+        return redirect(url_for('examiner.all_slots'))
+    if request.method=="POST":
+        slot.date=request.form.get('date')
+        slot.start_time=request.form.get('st')
+        slot.end_time=request.form.get('et')
+        slot.capacity=request.form.get('capacity')
+        db.session.commit()
+        return redirect(url_for('examiner.all_slots'))
+    return render_template('examiner/edit_slot.html',slot=slot)

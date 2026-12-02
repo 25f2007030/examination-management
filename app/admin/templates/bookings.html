@@ -2,8 +2,8 @@
 {% block title %} Bookings {% endblock %}
 {% block content %}
 <div class="card">
-    <div class="card-header mb-3">
-        <h2>All Booking</h2>
+    <div class="card-header mb-3 align-items-center">
+        <h2 class="text-center fw-bold text-dark">All Bookings</h2>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -24,7 +24,7 @@
                 <tbody>
                     {% for booking,student,slot,exam,examiner in bookings %}
                     <tr>
-                        <td>{{ booking.id }}</td>
+                        <td>{{ loop.index }}</td>
                         <td>{{ student.name }}</td>
                         <td>{{ exam.title }}</td>
                         <td>{{ examiner.name}}</td>

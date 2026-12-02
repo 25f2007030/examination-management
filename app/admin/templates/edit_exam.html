@@ -1,0 +1,114 @@
+
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Exam{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card shadow border-0">
+
+                <!-- Header -->
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0">Edit Exam</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <h4 class="text-center fw-semibold mb-2">
+                        Exam Name : {{ exam.title }}
+                    </h4>
+                    <h5 class="text-center text-muted">
+                        Exam type :{{exam.exam_type}}
+                    </h5>
+
+                    <hr>
+                    <form action="/admin/edit/exam/{{ exam.id }}" method="POST">
+                        <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary"><label for="des">Description:</label></div>
+                            <div class="col-7"><input name="des" type="text"  value="{{exam.description}}" required></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary"><label for="duration">Duration (in mins):</label></div>
+                            <div class="col-7"><input type="number" name="duration" required></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary"><label for="marks">Total Marks</label></div>
+                            <div class="col-7"><input type="number" name="marks" value="{{exam.total_marks}}" required></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary"><label for="scsd">Slot Creation Start Date</label></div>
+                            <div class="col-7"><input type="date" name="scsd" value="{{ exam.sc_sd }}" required></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary"><label for="sced">Slot Creation End Date</label></div>
+                            <div class="col-7"><input type="date" name="sced" value="{{ exam.sc_ed }}" required></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary"><label for="sbsd">Slot Booking Start Date</label></div>
+                            <div class="col-7"><input type="date" name="sbsd" value="{{ exam.sb_sd }}" required></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary"><label for="sbed">Slot Booking End Date</label></div>
+                            <div class="col-7"><input type="date" name="sbed" value="{{ exam.sb_ed }}" required></div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    
+
+                    <div class="mb-3">
+                        <div class="row align-items-center">
+                            <div class="col-5 fw-semibold text-secondary"><label for="status">Update Status</label></div>
+                            <div class="col-7">
+                                <select name="status" id="status">
+                                    <option value="True">Active</option>
+                                    <option value="False">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Update Button -->
+                    <div class="text-center mt-4">
+                        <button  type="submit" class="btn btn-primary px-4">
+                            Update Exam
+                        </button>
+                    </div>
+
+                    </form>
+                    <!-- Examiner Information -->
+                    
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+

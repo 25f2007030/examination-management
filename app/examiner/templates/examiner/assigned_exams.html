@@ -13,13 +13,14 @@
             <table class="table table-bordered table-striped align-items-centre mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>SL</th>
-                        <th>Title</th>
-                        <th>Exam Type</th>
-                        <th>Duration</th>
-                        <th>Slot Creation Start Date</th>
-                        <th>Slot Creation End Date</th>
-                        <th>Actions</th>
+                        <th scope="col">SL</th>
+                        <th scope="col">Couse</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Exam Type</th>
+                        <th scope="col">Duration</th>
+                        <th scope="col">Slot Creation Start Date</th>
+                        <th scope="col">Slot Creation End Date</th>
+                        <th scope="col">Actions</th>
                     </tr>
                 </thead>
                 
@@ -27,6 +28,7 @@
                     {% for e in exams %}
                     <tr>
                         <td>{{ loop.index }}</td>
+                        <td>{{ e.course.name }}</td>
                         <td>{{ e.title }}</td>
                         <td>{{ e.exam_type }}</td>
                         <td>{{ e.duration }}</td>
@@ -36,7 +38,7 @@
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="7">No Exams Assigned Yet</td>
+                        <td colspan="8">No Exams Assigned Yet</td>
                     </tr>
                      {% endfor %}
                 </tbody>
