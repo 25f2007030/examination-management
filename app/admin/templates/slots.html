@@ -16,11 +16,12 @@
         <p class="text-muted fw-medium">List of all created Slots</p>
     </div>
     <div class="card-body p-0">
-        <div class="table-responsive">
+        <div>
             <table class="table table-bordered table-striped align-items-center mb-0">
                 <thead class="table-light"> 
                     <tr>
                         <th scope="col">Slot ID</th>
+                        <th scope="col">Course</th>
                         <th scope="col">Examination</th>
                         <th scope="col">Examiner</th>
                         <th scope="col">Date</th>
@@ -35,6 +36,7 @@
                     {% for slot,exam,user in slots %}
                     <tr>
                         <td>{{ loop.index }}</td>
+                        <td>{{ exam.course.name }}</td>
                         <td>{{ exam.title }}</td>
                         <td>{{ user.name }}</td>
                         <td>{{ slot.date }}</td>

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Pending Evaluations{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Completed Evaluations</h2>
+
+<table class="table table-bordered table-hover">
+
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Examination</th>
+            <th> Course </th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for booking in ce %}
+        <tr>
+            <td>{{ booking.student.name }}</td>
+            <td>{{ booking.slot.examination.title }}</td>
+            <td>{{ booking.slot.examination.course.name }}</td>
+            <td>{{ booking.slot.date }}</td>
+            <td>
+                <span class="badge bg-warning text-dark">
+                    {{booking.evaluation.status}}
+                </span>
+            </td>
+            
+        </tr>
+
+        {% else %}
+        <tr>
+            <td colspan="5" class="text-center text-muted">
+                No pending evaluations.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+{% endblock %}

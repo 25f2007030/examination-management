@@ -2,12 +2,15 @@
 {% block title %} Create Slots{% endblock %}
 {% block content %}
 <div>
+    <a href="{{url_for('examiner.assigned_exams')}}" class="btn btn-outline-primary mt-0 mb-2">Back to home</a>
+</div>  
+<div>
     <h2>Create a slot </h2>
     <p>Examination {{ exam.title }}</p>
     <p>Exam to be held after {{ exam.sb_ed }}</p>
 </div>
 <div>
-    <form action="#" method="POST">
+    <form action="{{url_for('examiner.create_slots',eid=exam.id)}}" method="POST">
         <div class="mb-3">
             <label  class="form-label" for="date">Slot Date</label>
         <input class="form-control"  type="date" name="date" id="date" required>

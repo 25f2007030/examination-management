@@ -4,22 +4,30 @@
 {% block content %}
 <div class="card">
     <div class="card-header mb-3">
-        <h3 class="text-center text-dark fw-bold mb-3 "> Your Bookkings</h3>
-        <p class="text-center text-muted ">List of all bookings done by you !</p>
+        <div>
+            <h3 class="text-center text-dark fw-bold mb-3 "> Your Bookkings</h3>
+            <p class="text-center text-muted ">List of all bookings done by you !</p>
+        </div>
+        <div>
+            <a class="btn btn-warning" href="{{url_for('student.booking_history')}}">Booking History</a>
+        </div>
+        
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
             <table class="table table-striped table-bordered align-middle">
                 <thead class="table-light">
                     <tr>
-                        <th>SL No</th>
-                        <th>Exam Name</th>
-                        <th>Booking Date</th>
-                        <th>Slot Date</th>
-                        <th>Start Time</th>
-                        <th>End Time</th>
-                        <th>Status</th>
-                        <th>Actions </th>
+                        <th scope="col">SL No</th>
+                        <th scope="col">Exam Name</th>
+                        <th scope="col">Booking Date</th>
+                        <th scope="col">Slot Date</th>
+                        <th scope="col">Start Time</th>
+                        <th scope="col">End Time</th>
+                        <th scope="col">Slot booking end date </th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Status</th>
+                        
                     </tr>
                 </thead>
                 <tbody>
@@ -31,12 +39,31 @@
                         <td>{{ s.date }}</td>
                         <td>{{ s.start_time }}</td>
                         <td>{{ s.end_time }}</td>
-                        <td>{{ s.status }}</td>
-                        <td>will add btn for changing between cancel booked and completed maybe</td>
+                        <td>{{ s.examination.sb_ed }}</td>
+                        <td>{{ b.status }}</td>
+                        <td>
+                            {% if b.status == 'Booked' and s.examination.sb_ed >= today %}
+                                <form action="{{ url_for('student.cancel_booking', bid=b.id) }}" method="POST">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        Cancel
+                                    </button>
+                                </form>
+
+                            {% elif b.status == 'Completed' %}
+                                <span class="badge bg-success">Completed</span>
+
+                            {% elif b.status == 'Cancelled' %}
+                                <span class="badge bg-secondary">Cancelled</span>
+
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Awaiting completion</span>
+                            {% endif %}
+                        </td>
+                        
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="7" class="text-center text-muted">No Bookings done yet</td>
+                        <td colspan="9" class="text-center text-muted">No Bookings done yet</td>
                     </tr>
                     {% endfor %}
                 </tbody>

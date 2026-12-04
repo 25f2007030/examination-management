@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Evaluate Student{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-3">Student Evaluation</h2>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5>Student: {{ booking.student.name }}</h5>
+        <p>Examination: {{ booking.slot.examination.title }}</p>
+        <p>Total Marks: {{ booking.slot.examination.total_marks }}</p>
+    </div>
+</div>
+
+<h4 class="mb-3">Evaluation Rubrics</h4>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Criterion</th>
+            <th>Description</th>
+            <th>Maximum Marks</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for rubric in rubrics %}
+        <tr>
+            <td>{{ rubric.criterion }}</td>
+            <td>{{ rubric.description }}</td>
+            <td>{{ rubric.max_marks }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4 class="mt-4 mb-3">Award Marks</h4>
+
+<form method="POST">
+
+    {% for rubric in rubrics %}
+
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+
+            <h5>{{ rubric.criterion }}</h5>
+
+            <p class="text-muted">{{ rubric.description }}</p>
+
+            <p>Maximum Marks: {{ rubric.max_marks }}</p>
+
+            <label class="form-label">Marks Awarded</label>
+
+            <input type="number"
+                   name="marks_{{ rubric.id }}"
+                   class="form-control mb-3"
+                   min="0"
+                   max="{{ rubric.max_marks }}"
+                   step="0.5"
+                   required>
+
+            <label class="form-label">Comments</label>
+
+            <textarea name="comments_{{ rubric.id }}"
+                      class="form-control"
+                      rows="2"></textarea>
+
+        </div>
+    </div>
+
+    {% endfor %}
+
+    <button type="submit" class="btn btn-success">
+        Submit Evaluation
+    </button>
+
+</form>
+
+{% endblock %}

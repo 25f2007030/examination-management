@@ -28,13 +28,15 @@ class Examination(db.Model):
     sb_ed=db.Column(db.Date)
     total_marks=db.Column(db.Integer, nullable=False) 
     is_active= db.Column(db.Boolean, default=True, nullable=False)
+    status = db.Column(db.String(30),nullable=False,default='Draft')
     slots=db.relationship('ExaminationSlot', backref='examination',lazy=True,cascade='all,delete-orphan')
     rubrics=db.relationship('ExaminationRubric',backref='examination',lazy=True,cascade='all,delete-orphan')
     assigned_examiners = db.relationship(
     'ExaminerProfile',
     secondary=exam_examiner,
     backref='assigned_examinations'
-)
+        )
+    
     __table_args__=(db.UniqueConstraint('course_id','title',name='unique_exam_per_course'),)
     
     
@@ -96,9 +98,9 @@ class Booking(db.Model):
         default="Booked"
     )
     student = db.relationship(
-    'User',
-    backref=db.backref('bookings', cascade='all, delete-orphan')
-)
+        'User',
+        backref=db.backref('bookings', cascade='all, delete-orphan')
+    )
     __table_args__=(db.UniqueConstraint('student_id','slot_id',name='unique_booking'),)
 
 class ExaminationRubric(db.Model):
@@ -144,4 +146,39 @@ class ExaminationSlot(db.Model):
         )
     bookings=db.relationship('Booking',backref='slot',lazy=True,cascade='all,delete-orphan')
     examiner = db.relationship('User', foreign_keys=[examiner_id])
-    
+
+
+class StudentEvaluation(db.Model):
+    id=db.Column(db.Integer,primary_key=True)
+    booking_id=db.Column(db.Integer,db.ForeignKey('booking.id'),nullable=False,unique=True)
+    examiner_id=db.Column(db.Integer,db.ForeignKey('user.id'), nullable=False)
+    total=db.Column(db.Float,nullable=False,default=0)
+    status=db.Column(db.String(20), nullable=False,default='Draft')
+    evaluated_at=db.Column(db.DateTime)
+    booking=db.relationship(
+        'Booking',
+        backref=db.backref(
+        'evaluation',
+        uselist=False,
+        cascade='all, delete-orphan',
+        single_parent=True
+        )
+    )
+    examiner=db.relationship('User',foreign_keys=[examiner_id])# when we have multiple relations to the same table me use this syntax
+    details = db.relationship('EvaluationDetail', backref='evaluation',
+        cascade='all, delete-orphan',lazy=True)
+
+class EvaluationDetail(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    evaluation_id = db.Column(db.Integer,db.ForeignKey('student_evaluation.id'),nullable=False)
+    rubric_id = db.Column(db.Integer,db.ForeignKey('examination_rubric.id'),nullable=False)
+    marks_awarded = db.Column(db.Float, nullable=False)
+    comments = db.Column(db.Text)
+    rubric = db.relationship('ExaminationRubric')
+    __table_args__ = (
+        db.UniqueConstraint(
+            'evaluation_id',
+            'rubric_id',
+            name='unique_rubric_per_evaluation'
+        ),
+    )

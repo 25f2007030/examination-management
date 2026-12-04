@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Results{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-hearder">
+        <h5 class="fw-bold">Hello {{name}}</h5>
+        <p>Take a look at all your results </p>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped t">
+                <thead class="table-light">
+                    <tr>
+                        <th>SL No</th>
+                        <th>Exam</th>
+                        <th>Course</th>
+                        <th>Total</th>
+                        <th>Examiner</th>
+                        <th>Evaluation time</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in results %}
+                    <tr>
+                        <td>{{loop.index}}</td>
+                        <td>{{ r.booking.slot.examination.title }}</td>
+                        <td>{{ r.booking.slot.examination.course.name }}</td>
+                        <td>{{r.total}}</td>
+                        <td>{{ r.examiner.name }}</td>
+                        <td>{{ r.evaluated_at }}</td>
+                        <td>
+                            <a  class="btn btn-outline-primary" href="{{url_for('student.result_details',rid=r.id)}}">Result Details</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                        
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

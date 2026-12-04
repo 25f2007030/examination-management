@@ -5,6 +5,7 @@ from datetime import datetime
 from werkzeug.security import generate_password_hash
 from app.auth.decorators import admin_required
 from sqlalchemy.orm import aliased
+from sqlalchemy import or_
 
 admin_bp=Blueprint('admin',__name__,template_folder='templates')
 
@@ -16,7 +17,7 @@ def dashboard():
     exams=Examination.query.filter_by(is_active=True).all()
     courses=Course.query.filter_by(is_active=True).all()
     slots=ExaminationSlot.query.all()
-    bookings=Booking.query.all()
+    bookings=Booking.query.filter_by(status='Booked').all()
     return render_template('dashboard.html' ,examiners=examiners,students=students,exams=exams,courses=courses,slots=slots,bookings=bookings)
 
 
@@ -47,7 +48,14 @@ def create_course():
 @admin_bp.route('/exams')
 @admin_required
 def exams():
-    exams=Examination.query.all()
+    search=request.args.get('search','')
+    query=Examination.query
+    if search:
+        query=query.filter(Examination.title.ilike(f'%{search}%')|
+                           Examination.course.has(
+                               Course.name.ilike(f'%{search}%')))
+
+    exams=query.all()
     return render_template('examinations.html',exams=exams)
 
 
@@ -69,7 +77,7 @@ def create_exam():
         d3=datetime.strptime(sbsd,'%Y-%m-%d').date()
         sbed=request.form.get('sb_ed')
         d4=datetime.strptime(sbed,'%Y-%m-%d').date()
-        existing_exam=Examination.query.filter_by(course_id=cid,title=title)
+        existing_exam=Examination.query.filter_by(course_id=cid,title=title).first()
         if existing_exam:
             flash('This Exam for the selected course already exists','danger')
             return redirect(url_for('admin.exams'))
@@ -107,6 +115,14 @@ def edit_exam(eid):
 @admin_required
 def del_exam(eid):
     exam=Examination.query.get_or_404(eid)
+    bookings = Booking.query.join(ExaminationSlot).filter(
+        ExaminationSlot.examination_id == eid
+    ).first()
+
+    if bookings:
+        flash('This examination has bookings!Exam cannot be deleted','danger')
+        return redirect(url_for('admin.exams'))
+    #SqlAlchemy will handle everything with on delete cascade
     db.session.delete(exam)
     db.session.commit()
     flash("Examination and all related records delted successfully",'success')
@@ -201,13 +217,33 @@ def create_rubric(eid):
         return redirect(url_for('admin.rubrics',eid=eid))
     return render_template('cr_rubric.html',exam=exam)
 
+
+@admin_bp.route('/delete/rubric/<int:rid>',methods=["POST"])
+@admin_required
+def delete_rubric(rid):
+    rubric=ExaminationRubric.query.get_or_404(rid)
+    db.session.delete(rubric)
+    db.session.commit()
+    return redirect(url_for('admin.rubrics',eid=rubric.examination_id))
+
+
+
+
+
 @admin_bp.route('/examiners')
 @admin_required
 def examiners():
     
-    examiners = db.session.query(User, ExaminerProfile).outerjoin(ExaminerProfile,
+    query = db.session.query(User, ExaminerProfile).outerjoin(ExaminerProfile,
             User.id == ExaminerProfile.examiner_id
-                ).filter(User.role == 'Examiner').all()
+                ).filter(User.role == 'Examiner')
+    search=request.args.get('search','')
+    if search:
+        query=query.filter(
+                User.name.ilike(f'%{search}%')
+                
+            )
+    examiners=query.all()
     return render_template('examiners.html',examiners=examiners)
 
 
@@ -256,9 +292,26 @@ def toogle_status(uid):
 @admin_bp.route('/students')
 @admin_required
 def students():
-    students=User.query.filter_by(role="Student").all()
-    return render_template('students.html' ,students=students)
+    search=request.args.get('search','')
+    query=User.query.filter_by(role="Student")
+    if search:
+        if search.isdigit():
+            query = query.filter(
+                (User.name.ilike(f'%{search}%')) |
+                (User.id == int(search))
+            )
+        else:
+            query = query.filter(
+                User.name.ilike(f'%{search}%')
+            )
 
+    students = query.all()
+
+    return render_template(
+        'students.html',
+        students=students,
+        search=search
+    )
 @admin_bp.route('/slots')
 @admin_required
 def slots():
@@ -271,6 +324,7 @@ def slots():
 def bookings():
     Student =aliased(User)
     Examiner=aliased(User)
+    search=request.args.get('search',"").strip()
     bookings = db.session.query(
             Booking, Student, ExaminationSlot, Examination, Examiner
             ).join(
@@ -281,9 +335,46 @@ def bookings():
                 Examination, ExaminationSlot.examination_id == Examination.id
             ).join(
                 Examiner , ExaminationSlot.examiner_id==Examiner.id
-                ).all()
+                ).filter(Booking.status=='Booked')
 
-    return render_template('bookings.html',bookings=bookings)
+    if search:
+        bookings=bookings.filter(or_( Student.name.ilike(f'%{search}%'),
+                    Examiner.name.ilike(f'%{search}%'),
+                Examination.title.ilike(f'%{search}%')
+            )
+        )
+
+    bookings=bookings.all()
+
+    return render_template('bookings.html',bookings=bookings,search=search)
+
+@admin_bp.route('/bookings/history')
+@admin_required
+def booking_history():
+    Student =aliased(User)
+    Examiner=aliased(User)
+    search=request.args.get('search',"").strip()
+    bookings = db.session.query(
+            Booking, Student, ExaminationSlot, Examination, Examiner
+            ).join(
+                Student, Booking.student_id == Student.id
+            ).join(
+                ExaminationSlot, Booking.slot_id == ExaminationSlot.id
+            ).join(
+                Examination, ExaminationSlot.examination_id == Examination.id
+            ).join(
+                Examiner , ExaminationSlot.examiner_id==Examiner.id
+                ).filter(Booking.status.in_(['Completed','Cancelled']))
+    if search:
+            bookings=bookings.filter(or_( Student.name.ilike(f'%{search}%'),
+                        Examiner.name.ilike(f'%{search}%'),
+                    Examination.title.ilike(f'%{search}%')
+                )
+            )
+    
+    bookings=bookings.all()
+    return render_template('book_history.html',bookings=bookings,search=search)
+
 
 
 

@@ -1,9 +1,14 @@
 {%  extends 'base.html' %}
 {% block title %} Bookings {% endblock %}
 {% block content %}
+<div class="mb-3"><a href="{{url_for('admin.booking_history')}}" class="btn btn-warning"> Booking History</a></div>
 <div class="card">
-    <div class="card-header mb-3 align-items-center">
+    <div class=" card-header d-flex align-items-center justify-content-between ">
         <h2 class="text-center fw-bold text-dark">All Bookings</h2>
+        <form action="{{url_for('admin.bookings')}}" method="GET" class="d-flex mb-2 w-50">
+            <input type="search" name="search" value="{{search}}" placeholder="Seach for slot using name" class="form-control me-2">
+            <button class="btn btn-primary " type="submit">Search</button>
+        </form>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -13,6 +18,7 @@
                         <th scope="col">Booking ID</th>
                         <th scope="col">Student Name</th>
                         <th scope="col">Examination</th>
+                        <th scope="col">Course</th>
                         <th scope="col">Examiner </th>
                         <th scope="col">Exam Date</th>
                         <th scope="col">Start Time</th>
@@ -27,6 +33,7 @@
                         <td>{{ loop.index }}</td>
                         <td>{{ student.name }}</td>
                         <td>{{ exam.title }}</td>
+                        <td>{{ exam.course.name }}</td>
                         <td>{{ examiner.name}}</td>
                         <td>{{ slot.date }}</td>
                         <td>{{ slot.start_time}}</td>

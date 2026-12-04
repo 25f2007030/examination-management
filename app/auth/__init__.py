@@ -35,7 +35,7 @@ def login():
                 
                 session['uid']=user.id
                 session['role']=user.role
-                print("Login role:", session.get('role'))
+                
                 flash('Login Successfull','success')
                                 
                 if  user.role=='Admin':

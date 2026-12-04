@@ -1,0 +1,60 @@
+{%  extends 'base.html' %}
+{% block title %} Bookings {% endblock %}
+{% block content %}
+<div class="card">
+    <div class=" card-header d-flex align-items-center justify-content-between ">
+        <h2 class="text-center fw-bold text-dark"> Booking History</h2>
+        <form action="{{url_for('admin.booking_history')}}" method="GET" class="d-flex mb-2 w-50">
+            <input type="search" name="search" value="{{search}}" placeholder="Seach for slot using name" class="form-control me-2">
+            <button class="btn btn-primary " type="submit">Search</button>
+        </form>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-items-center mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">Booking ID</th>
+                        <th scope="col">Student Name</th>
+                        <th scope="col">Examination</th>
+                        <th scope="col">Course</th>
+                        <th scope="col">Examiner </th>
+                        <th scope="col">Exam Date</th>
+                        <th scope="col">Start Time</th>
+                        <th scope="col">End Time</th>
+                        <th scope="col">Booking Date</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking,student,slot,exam,examiner in bookings %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ exam.title }}</td>
+                        <td>{{ exam.course.name }}</td>
+                        <td>{{ examiner.name}}</td>
+                        <td>{{ slot.date }}</td>
+                        <td>{{ slot.start_time}}</td>
+                        <td>{{ slot.end_time}}</td>
+                        <td>{{ booking.booking_date }}</td>
+                        <td>{{ booking.status }}</td>
+                                        
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-3">No Bookings Done Yet</td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                    
+                
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

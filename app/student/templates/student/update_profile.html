@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Examiner Profile{% endblock %}
+{% block nav_links %}
+  
+  <li class="nav-item"><a class="nav-link" href="{{ url_for('examiner.view')}}">Back to profile</a></li>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card shadow border-0">
+
+                <!-- Header -->
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0">Update Details</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <h4 class="text-center mb-4">
+                        Hello, {{ student.name }}
+                    </h4>
+
+                    <hr>
+                    <form action="{{url_for('student.update_profile')}}" method="POST">
+                        <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary"><label for="email">Name:</label></div>
+                            <div class="col-7"><input name="name" type="text"  value="{{ student.name }}" required></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary"><label for="email">Email:</label></div>
+                            <div class="col-7"><input type="email" name="email" value="{{student.email}}" required></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="row">
+                            <div class="col-5 fw-semibold text-secondary"><label for="pwd">Password:</label></div>
+                            <div class="col-7"><input type="password" name="pwd" ></div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    
+
+                    
+
+                    <!-- Update Button -->
+                    <div class="text-center mt-4">
+                        <button  type="submit" class="btn btn-primary px-4">
+                            Update Profile
+                        </button>
+                    </div>
+
+                    </form>
+                    <!-- Examiner Information -->
+                    
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

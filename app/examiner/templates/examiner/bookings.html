@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">My Student Bookings</h2>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Examination</th>
+            <th>Course</th>
+            <th>Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.student.name }}</td>
+            <td>{{ booking.slot.examination.title }}</td>
+            <td>{{ booking.slot.examination.course.name}}</td>
+            <td>{{ booking.slot.date }}</td>
+            <td>{{ booking.slot.start_time }}</td>
+            <td>{{ booking.slot.end_time }}</td>
+            <td>{{ booking.status }}</td>
+            <td>
+                {% if booking.status == 'Booked' %}
+                <form method="POST"
+                    action="{{ url_for('examiner.complete_booking', bid=booking.id) }}">
+                    <button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Are You sure you wanna complte the exam , This action cannot be undone ')">
+                        Mark Completed
+                    </button>
+                </form>
+
+                {% elif booking.status == 'Completed' %}
+                    <span class="badge bg-success">Completed</span>
+                {% else %}
+                    <span class="badge bg-secondary">{{ booking.status }}</span>
+                {% endif %}
+            </td>
+            
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Result details {% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h5 class="">Viewing result details</h5>
+        <p>Exam Name : {{ result.booking.slot.examination.title }}</p>
+        <p>Max Marks in Exam {{ result.booking.slot.examination.total_marks }}</p>
+        <p>Course Name : {{ result.booking.slot.examination.course.name }}</p>
+        <h6 class="fw-semibold">Total marks received : {{ result.total}}</h6>
+        <p>Evaluated by {{ result.examiner.name }}</p>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>SL No</th>
+                        <th>Criteria</th>
+                        <th>Max marks</th>
+                        <th>Marks Received</th>
+                        <th>Comments</th>
+                    </tr>
+                    
+                </thead>
+                <tbody>
+                    {% for d in details %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ d.rubric.criterion}}</td>
+                        <td>{{ d.rubric.max_marks}}</td>
+                        <td>{{ d.marks_awarded}}</td>
+                        <td>{{ d.comments}}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>  
+</div>
+{% endblock %}

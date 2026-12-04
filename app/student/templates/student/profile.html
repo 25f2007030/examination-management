@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Profile{% endblock %}
+
+{% block content %} 
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0">StudentDetails</h3>
+                </div>
+                <div class="card-body p-4">
+                    <h4 class="text-center mb-4">Hello, {{ student.name }}</h4>
+                </div>
+                <hr>
+                <div class="mb-3">
+                    <div class="row">
+                        <div class="col-5 fw-semibold text-secondary">Your Email</div>
+                        <div class="col-7">{{student.email}}</div>
+                    </div>
+                </div>
+                <div class="text-center mt-4 mb-3">
+                    <a href="{{url_for('student.update_profile')}}" class=" btn btn-primary">Update</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

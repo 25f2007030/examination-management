@@ -9,8 +9,19 @@
         Welcome {{ student.name }}
     </h4> 
 </div>
-<div class="row g-3">
-    <div class="col-md-3">
+<div class="row g-3 justify-content-center mb-3">
+    <div class="col-md-4">
+        <a href="{{url_for('student.view_profile')}}" class="text-decoration-none">
+        <div class="card border-0 shadow-sm p-3 bg-info">
+            <div class="card-body">
+                <h3 class="text-white text-uppercase fw-semibold small">
+                    View Profile </h3>
+                <h5 class="fw-bold text-primary mb-0"></h5>
+            </div>
+        </div>
+        </a>
+    </div>
+    <div class="col-md-4">
         <a href="/student/display/exams" class="text-decoration-none">
         <div class="card border-0 shadow-sm p-3">
             <div class="card-body">
@@ -21,7 +32,12 @@
         </div>
         </a>
     </div>
-    <div class="col-md-3">
+    
+</div>
+
+<div class="row g-3">
+    
+    <div class="col-md-4">
         <a href="{{url_for('student.my_bookings')}}" class="text-decoration-none">
         <div class="card border-0 shadow-sm p-3">
             <div class="card-body">
@@ -32,7 +48,7 @@
         </div>
         </a>
     </div>
-    <div class="col-md-3">
+    <div class="col-md-4">
         <a href="#" class="text-decoration-none">
         <div class="card border-0 shadow-sm p-3">
             <div class="card-body">
@@ -43,8 +59,8 @@
         </div>
         </a>
     </div>
-    <div class="col-md-3">
-        <a href="#" class="text-decoration-none">
+    <div class="col-md-4">
+        <a href="{{url_for('student.results')}}" class="text-decoration-none">
         <div class="card border-0 shadow-sm p-3">
             <div class="card-body">
                 <h3 class="text-muted text-uppercase fw-semibold small">

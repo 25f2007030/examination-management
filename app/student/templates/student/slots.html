@@ -19,6 +19,8 @@
                         <th scope="col">Slots left</th>
                         <th scope="col">Actions</th>
                     </tr>
+                 </thead>
+                 <tbody>
                     {% for slot in slots %}
                     <tr>
                         <td>{{loop.index}}</td>
@@ -32,10 +34,16 @@
                             <form action="{{ url_for('student.book_slot',sid=slot.id)}}" method="POST">
                                 <button type="submit" class="btn btn-outline-primary" onclick="return confirm('Are You sure about booking this slot')">Book Slot</button></form> 
                         </td>
-                    {% endfor %}
-                    </tr>
                     
-                </thead>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">Slot not created or not available</td>
+                    </tr>
+                    {% endfor %}
+                 </tbody>
+                    
+               
             </table>
         </div>
     </div>
