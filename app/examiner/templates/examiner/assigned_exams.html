@@ -22,6 +22,7 @@
                         <th scope="col">Title</th>
                         <th scope="col">Exam Type</th>
                         <th scope="col">Duration</th>
+                        <th scope="col">Exam Status</th>
                         <th scope="col">Slot Creation Start Date</th>
                         <th scope="col">Slot Creation End Date</th>
                         <th scope="col">Actions</th>
@@ -36,6 +37,7 @@
                         <td>{{ e.title }}</td>
                         <td>{{ e.exam_type }}</td>
                         <td>{{ e.duration }}</td>
+                        <td>{{ e.status }}</td>
                         <td>{{ e.sc_sd }}</td>
                         <td>{{ e.sc_ed}}</td>
                         <td><a href="{{url_for('examiner.create_slots',eid=e.id)}}" class="btn btn-outline-primary btn-sm">Create Slots</a></td>

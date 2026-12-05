@@ -8,6 +8,7 @@
 {% endblock %}
 
 {% block content %}
+<a href="{{url_for('admin.dashboard')}}" class="btn btn-outline-primary mb-3">Back Home </a>
 <div class="d-flex justify-content-between align-itmes-center mb-2 pb-2">
     <div>
         <h3 class="text-dark fw-bold mb-1">Examination Management</h3>
@@ -31,7 +32,7 @@
                 <table class="table  table-bordered table-striped align-middle mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th scope="col" class="ps-4">ID</th>
+                            <th scope="col" class="ps-4">SL No</th>
                             
                             <th scope="col">Title</th>
                             <th scope="col">Exam Type</th>
@@ -44,13 +45,15 @@
                             <th scope="col">Slot Booking Start Date</th>
                             <th scope="col">Slot Booking End Date</th>
                             <th scope="col">Status</th>
+                            <th scope="col">Booking/Slot Creation</th>
+
                             <th scope="col" class="text-end pe-4">Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for e in exams %}
                         <tr>
-                            <td class="ps-4 fw-semibold text-muted">{{ e.id }}</td>
+                            <td class="ps-4 fw-semibold text-muted">{{ loop.index }}</td>
                             
                             <td>{{ e.title }}</td>
                             <td>{{ e.exam_type }}</td>
@@ -63,11 +66,23 @@
                             <td>{{ e.sb_sd }}</td>
                             <td>{{ e.sb_ed }}</td>
                             <td>
-                                {% if e.is_active %}
-                                <span class="badge bg-success">Active</span>
-                                {% else %}
-                                <span class="badge bg-danger">Inactive</span>
-                                {% endif %}
+                                {{ e.status }}
+                            </td>
+                            <td class="d-grid">
+                                <form class="mb-2" action="{{url_for('admin.toogle_booking',eid=e.id)}}" method="POST">
+                                    {% if e.booking_open %}
+                                    <button type="submit" class="btn btn-success btn-sm ">Booking Open</button>
+                                    {% else %}
+                                    <button type="submit" class="btn btn-danger btn-sm">Booking Closed</button>
+                                    {% endif %}
+                                </form>
+                                <form action="{{url_for('admin.toogle_slot',eid=e.id)}}" method="POST">
+                                    {% if e.slot_creation_open %}
+                                    <button type="submit" class="btn btn-success btn-sm fs-6">Slot Cr Open</button>
+                                    {% else %}
+                                    <button type="submit" class="btn btn-danger btn-sm fs-6">Slot Cr Closed</button>
+                                    {% endif %}
+                                </form>
                             </td>
                            
                             <td><!-- Dropdown creation-->

@@ -14,7 +14,7 @@ admin_bp=Blueprint('admin',__name__,template_folder='templates')
 def dashboard():
     students=User.query.filter_by(role='Student').all()
     examiners=User.query.filter_by(role='Examiner').all()
-    exams=Examination.query.filter_by(is_active=True).all()
+    exams=Examination.query.all()
     courses=Course.query.filter_by(is_active=True).all()
     slots=ExaminationSlot.query.all()
     bookings=Booking.query.filter_by(status='Booked').all()
@@ -68,6 +68,12 @@ def create_exam():
         exam_type=request.form.get('type')
         description=request.form.get('description')
         duration=request.form.get('duration')
+        status=request.form.get('status')
+        allowed_statuses = ['Draft', 'Active', 'Inactive']
+
+        if status not in allowed_statuses:
+            flash('Invalid examination status', 'danger')
+            return redirect(url_for('admin.create_exam'))
         total_marks=request.form.get('total_marks')
         scsd=request.form.get('sc_sd')
         d1=datetime.strptime(scsd,'%Y-%m-%d').date()
@@ -82,7 +88,7 @@ def create_exam():
             flash('This Exam for the selected course already exists','danger')
             return redirect(url_for('admin.exams'))
         if d1<=d2 and  d2<=d3 and d3<=d4:
-            exam=Examination(course_id=cid,title=title,exam_type=exam_type,description=description,duration=duration,total_marks=total_marks,sc_sd=d1,sc_ed=d2,sb_sd=d3,sb_ed=d4)
+            exam=Examination(course_id=cid,title=title,exam_type=exam_type,description=description,duration=duration,total_marks=total_marks,sc_sd=d1,sc_ed=d2,sb_sd=d3,sb_ed=d4,status=status)
             db.session.add(exam)
             db.session.commit()
             flash("EXAM CREATED SYCCESSFULLY",'success')
@@ -93,22 +99,91 @@ def create_exam():
     courses=Course.query.all()
     return render_template('cr_exam.html',courses=courses)
 
-@admin_bp.route('/edit/exam/<int:eid>',methods=['GET','POST'])
+@admin_bp.route('/edit/exam/<int:eid>', methods=['GET', 'POST'])
 @admin_required
 def edit_exam(eid):
+    exam = Examination.query.get_or_404(eid)
+
+    if request.method == 'POST':
+
+        if exam.status in ['Completed', 'Cancelled']:
+            flash('Completed or Cancelled examinations cannot be edited.', 'danger')
+            return redirect(url_for('admin.exams'))
+
+        status = request.form.get('status')
+
+        allowed_statuses = ['Draft', 'Active', 'Inactive', 'Completed', 'Cancelled']
+
+        if status not in allowed_statuses:
+            flash('Invalid examination status.', 'danger')
+            return redirect(url_for('admin.edit_exam', eid=eid))
+        if status != 'Active':
+            exam.slot_creation_open = False
+            exam.booking_open = False
+
+       
+        try:
+            sc_sd = datetime.strptime(request.form.get('scsd'), '%Y-%m-%d').date()
+            sc_ed = datetime.strptime(request.form.get('sced'), '%Y-%m-%d').date()
+            sb_sd = datetime.strptime(request.form.get('sbsd'), '%Y-%m-%d').date()
+            sb_ed = datetime.strptime(request.form.get('sbed'), '%Y-%m-%d').date()
+
+            if not (sc_sd <= sc_ed <= sb_sd <= sb_ed):
+                flash('Invalid examination date sequence.', 'danger')
+                return redirect(url_for('admin.edit_exam', eid=eid))
+
+            exam.description = request.form.get('des')
+            exam.duration = int(request.form.get('duration'))
+            exam.sc_sd = sc_sd
+            exam.sc_ed = sc_ed
+            exam.sb_sd = sb_sd
+            exam.sb_ed = sb_ed
+            exam.total_marks = int(request.form.get('marks'))
+            exam.status = status
+            
+
+            db.session.commit()
+
+            flash('Examination updated successfully.', 'success')
+            return redirect(url_for('admin.exams'))
+
+        except ValueError:
+            db.session.rollback()
+            flash('Please enter valid dates and numbers.', 'danger')
+            return redirect(url_for('admin.edit_exam', eid=eid))
+
+    return render_template('edit_exam.html', exam=exam)
+
+
+
+
+@admin_bp.route('/toogle/exam_slot/<int:eid>',methods=['POST'])
+@admin_required
+def toogle_slot(eid):
     exam=Examination.query.get_or_404(eid)
-    if request.method=='POST':
-        exam.description=request.form.get('des')
-        exam.duration=request.form.get('duration')
-        exam.sc_sd=datetime.strptime(request.form.get('scsd'),'%Y-%m-%d').date()
-        exam.sc_ed=datetime.strptime(request.form.get('sced'),'%Y-%m-%d').date()
-        exam.sb_sd=datetime.strptime(request.form.get('sbsd'),'%Y-%m-%d').date()
-        exam.sb_ed=datetime.strptime(request.form.get('sbed'),'%Y-%m-%d').date()
-        exam.total_marks=request.form.get('marks')
-        exam.is_active=request.form.get('status')=='True'
-        db.session.commit()
+    if exam.status in ['Completed', 'Cancelled']:
+        flash('Cannot modify a completed or cancelled examination.', 'danger')
         return redirect(url_for('admin.exams'))
-    return render_template('edit_exam.html',exam=exam)
+    exam.slot_creation_open=not exam.slot_creation_open
+    db.session.commit()
+    flash('Status Changed','success')
+    return redirect(url_for('admin.exams'))
+
+@admin_bp.route('/toogle/booking/<int:eid>',methods=['POST'])
+@admin_required
+def toogle_booking(eid):
+    exam=Examination.query.get_or_404(eid)
+    if exam.status in ['Completed', 'Cancelled']:
+            flash('Cannot modify a completed or cancelled examination.', 'danger')
+            return redirect(url_for('admin.exams'))
+    exam.booking_open=not exam.booking_open
+    db.session.commit()
+    flash('Status Changed','success')
+    return redirect(url_for('admin.exams'))
+
+
+
+
 
 
 @admin_bp.route('/exams/delete/<int:eid>',methods=['POST'])

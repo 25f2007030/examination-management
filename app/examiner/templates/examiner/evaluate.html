@@ -5,7 +5,7 @@
 {% block content %}
 
 <h2 class="mb-3">Student Evaluation</h2>
-
+<a href="{{url_for('examiner.pending_evaluations')}}" class="btn btn-outline-primary mb-3">Back</a>
 <div class="card shadow-sm mb-4">
     <div class="card-body">
         <h5>Student: {{ booking.student.name }}</h5>
@@ -72,9 +72,10 @@
 
     {% endfor %}
 
-    <button type="submit" class="btn btn-success">
+    <button type="submit" class="btn btn-success me-3">
         Submit Evaluation
     </button>
+    <a href="{{url_for('examiner.dashboard')}}" class="btn btn-warning">Cancel Evaluation</a>
 
 </form>
 

@@ -47,7 +47,7 @@ def update_profile():
 def display_exams():
     t=date.today()
     available_exams=Examination.query.filter(Examination.sb_sd<= t,
-     Examination.sb_ed>=t).all()
+     Examination.sb_ed>=t,Examination.status=='Active').all()
     return render_template('student/exams.html',available_exams=available_exams)
 
 @student_bp.route('/book/slots/<int:eid>')
@@ -64,11 +64,19 @@ def book_slots(eid):
 def book_slot(sid):
     slot = ExaminationSlot.query.get_or_404(sid)
     exam = Examination.query.get_or_404(slot.examination_id)
+    today = date.today()
 
-    if not exam.is_active:
+    if not (exam.sb_sd <= today <= exam.sb_ed):
+        flash('Booking period has expired or not started.', 'danger')
+        return redirect(url_for('student.book_slots', eid=exam.id))
+    
+    if exam.status!='Active' :
         flash('Exam is not Active', 'danger')
         return redirect(url_for('student.book_slots', eid=slot.examination_id))
-
+    
+    if not exam.booking_open:
+        flash('Booking is closed','danger')
+        return redirect(url_for('student.book_slots', eid=slot.examination_id))   
     # Check whether this student has a previous booking for this exact slot
     existing = Booking.query.filter_by(
         student_id=session['uid'],
@@ -167,12 +175,13 @@ def cancel_booking(bid):
 @student_bp.route('/results')
 @student_required
 def results():
+    student=User.query.get_or_404(session['uid'])
     results=StudentEvaluation.query.join(
         Booking,StudentEvaluation.booking_id==Booking.id).filter(
             Booking.student_id == session['uid'],
         StudentEvaluation.status == 'Submitted'
     ).all()
-    return render_template('student/results.html',results=results)
+    return render_template('student/results.html',results=results,name=student.name)
     
 @student_bp.route('/result/details/<int:rid>')
 @student_required

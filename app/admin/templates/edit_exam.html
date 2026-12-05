@@ -5,6 +5,7 @@
 {% block title %}Edit Exam{% endblock %}
 
 {% block content %}
+<a href="{{url_for('admin.exams')}}" class="btn btn-outline-primary mb-3">Back </a>
 
 <div class="container py-5">
 
@@ -40,7 +41,7 @@
                     <div class="mb-3">
                         <div class="row">
                             <div class="col-5 fw-semibold text-secondary"><label for="duration">Duration (in mins):</label></div>
-                            <div class="col-7"><input type="number" name="duration" required></div>
+                            <div class="col-7"><input type="number" name="duration" value="{{ exam.duration }}" required></div>
                         </div>
                     </div>
                     <div class="mb-3">
@@ -84,8 +85,11 @@
                             <div class="col-5 fw-semibold text-secondary"><label for="status">Update Status</label></div>
                             <div class="col-7">
                                 <select name="status" id="status">
-                                    <option value="True">Active</option>
-                                    <option value="False">Inactive</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Draft">Draft</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                    <option value="Cancelled">Cancelled</option>
                                 </select>
                             </div>
                         </div>

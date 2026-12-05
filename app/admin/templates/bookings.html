@@ -1,7 +1,11 @@
 {%  extends 'base.html' %}
 {% block title %} Bookings {% endblock %}
 {% block content %}
-<div class="mb-3"><a href="{{url_for('admin.booking_history')}}" class="btn btn-warning"> Booking History</a></div>
+<div class="d-flex justify-content-between mb-3">
+    <a href="{{url_for('admin.dashboard')}}" class="btn btn-outline-primary"> Back</a>
+    <a href="{{url_for('admin.booking_history')}}" class="btn btn-warning"> Booking History</a>
+</div>
+
 <div class="card">
     <div class=" card-header d-flex align-items-center justify-content-between ">
         <h2 class="text-center fw-bold text-dark">All Bookings</h2>
@@ -44,7 +48,7 @@
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="9" class="text-center text-muted py-3">No Bookings Done Yet</td>
+                        <td colspan="10" class="text-center text-muted py-3">No Bookings Done Yet</td>
 
                     </tr>
                     {% endfor %}

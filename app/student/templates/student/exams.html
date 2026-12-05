@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% block title %} Create Slots{% endblock %}
 {% block content %}
+<a href="{{url_for('student.dashboard')}}" class="btn btn-outline-primary mb-3">Back</a>
 <div class="card">
     <div class="card-header">
         <h2>All Available Exams at present  </h2>
@@ -40,7 +41,7 @@
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="7" class="text-center text-muted">No Available Exams</td>
+                        <td colspan="9" class="text-center text-muted">No Available Exams</td>
                     </tr>
                     {% endfor %}
                 </thead>

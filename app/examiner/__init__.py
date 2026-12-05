@@ -71,12 +71,18 @@ def create_slots(eid):
     profile = ExaminerProfile.query.filter_by(
                 examiner_id=session['uid']
             ).first_or_404()
-
+    today=date.today()
     if profile not in exam.assigned_examiners:
         flash('You are not assigned to this examination.', 'danger')
         return redirect(url_for('examiner.assigned_exams'))
-    today=date.today()
-   
+    
+    if exam.status!='Active' or  not exam.course.is_active:
+        flash('Exam Inactive.', 'danger')
+        return redirect(url_for('examiner.assigned_exams'))
+    if not exam.slot_creation_open:
+        flash('Slot Creation Closed.', 'danger')
+        return redirect(url_for('examiner.assigned_exams'))
+    
     if not (exam.sc_sd<=today<=exam.sc_ed):
         flash('Slot creation is currently closed','danger')
         return redirect(url_for('examiner.assigned_exams'))
@@ -276,4 +282,5 @@ def completed_evaluations():
             'examiner/completed_evaluations.html',
             ce=ce
         )
-    
+
+
