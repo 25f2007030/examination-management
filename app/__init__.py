@@ -30,13 +30,16 @@ def create_app():
     with app.app_context():
         db.create_all()
         create_admin()
+
     from app.auth import auth_bp
     from app.admin import admin_bp
     from app.student import student_bp
     from app.examiner import examiner_bp
+    from app.api import api_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(admin_bp,url_prefix='/admin')
     app.register_blueprint(examiner_bp,url_prefix='/examiner')
     app.register_blueprint(student_bp,url_prefix='/student')
+    app.register_blueprint(api_bp)
 
     return app
