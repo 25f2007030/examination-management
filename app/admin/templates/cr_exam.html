@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% block extra_css %} <link rel="stylesheet" href="{{url_for('static',filename='admin.css')}}">{% endblock %}
 
 {% block title %}Create Examination{% endblock %}
 {% block nav_links %}
@@ -9,12 +10,12 @@
 
 {% block content %}
 
-<div class="card">
-    <div class="card-header">
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3">
         <h5 class="mb-0">Create Examination</h5>
     </div>
 
-    <div class="card-body">
+    <div class="card-body p-4">
 
         <form action="{{ url_for('admin.create_exam') }}" method="POST">
 
@@ -30,15 +31,15 @@
 
             <div class="mb-3">
                 <label class="form-label">Examination Title</label>
-                <input type="text" name="title" class="form-control" required>
+                <input type="text" name="title" class="form-control" placeholder="Enter Examination Title" required>
             </div>
             <div class="mb-3">
                 <label for="type" class="form-label">Exam Type</label>
-                <input type="text" class="form-control" name="type">
+                <input type="text" class="form-control" name="type" placeholder="eg Viva,Theory,etc">
             </div>
             <div class="mb-3">
                 <label class="form-label">Description</label>
-                <textarea name="description" class="form-control" rows="3"></textarea>
+                <textarea name="description" class="form-control" rows="3" placeholder="Enter examination description"></textarea>
             </div>
 
             <div class="mb-3">
@@ -53,19 +54,19 @@
             </div>
             <div class="mb-3">
                 <label for="sc_sd" class="form-label">Slot Creation Start Date</label>
-                <input type="date" class="from-control" name="sc_sd">
+                <input type="date" class="form-control" name="sc_sd">
             </div>
             <div class="mb-3">
                 <label for="sc_ed" class="form-label">Slot Creation End Date</label>
-                <input type="date" class="from-control" name="sc_ed">
+                <input type="date" class="form-control" name="sc_ed">
             </div>
             <div class="mb-3">
                 <label for="sb_sd" class="form-label">Slot Booking Start Date</label>
-                <input type="date" class="from-control" name="sb_sd">
+                <input type="date" class="form-control" name="sb_sd">
             </div>
             <div class="mb-3">
                 <label for="sb_ed" class="form-label">Slot Booking End Date</label>
-                <input type="date" class="from-control" name="sb_ed">
+                <input type="date" class="form-control" name="sb_ed">
             </div>
             
             <div class="mb-3">
@@ -78,9 +79,9 @@
             </div>
             
 
-            <button type="submit" class="btn btn-primary">Create Examination</button>
+            <button type="submit" class="btn btn-primary px-4">Create Examination</button>
 
-            <a href="{{ url_for('admin.exams') }}" class="btn btn-secondary">Cancel</a>
+            <a href="{{ url_for('admin.exams') }}" class="btn btn-outline-secondary">Cancel</a>
 
         </form>
 

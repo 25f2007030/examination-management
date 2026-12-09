@@ -13,7 +13,7 @@
 <div class="row g-4 mb-3">
     <div class="col-md-4">
         <a href="/examiner/view" class="text-decoration-none">
-            <div class="card border-0 shadow-sm p-3">
+            <div class="card dashboard-card card-blue border-0 shadow-sm p-3">
                 <div class="card-body py-2">
                     <h3 class=" text-uppercase fw-bold small">Profile</h3>
                     <p class="text-muted fw-semibold ">Click here to view and update profile</p>
@@ -25,7 +25,7 @@
     </div>
     <div class="col-md-4">
         <a href="{{url_for('examiner.assigned_exams')}}" class="text-decoration-none">
-            <div class="card border-0 shadow-sm p-3">
+            <div class="card  dashboard-card card-green shadow-sm p-3">
                 <div class="card-body">
                     <h3 class="text-muted text-uppercase fw-semibold small">
                         Assigned Exams</h3>
@@ -37,7 +37,7 @@
     </div>
     <div class="col-md-4">
         <a href="{{url_for('examiner.all_slots')}}" class="text-decoration-none">
-            <div class="card border-0 shadow-sm p-3">
+            <div class="card dashboard-card card-purple border-0 shadow-sm p-3">
                 <div class="card-body">
                     <h3 class="text-muted text-uppercase fw-semibold small">Manage Slots</h3>
                     <h5 class="fw-bold text-success mb-0">{{slots|length}}</h5>
@@ -51,7 +51,7 @@
 <div class="row g-3  ">
     <div class="col-md-4">
         <a href="{{url_for('examiner.view_bookings')}}" class="text-decoration-none">
-            <div class="card border-0 shadow-sm p-3">
+            <div class="card dashboard-card card-pink border-0 shadow-sm p-3">
                 <div class="card-body ">
                     <h3 class="text-uppercase fw-semibold small">All Bookings</h3>
                     <h5 class="fw-bold text-success mb-0">Bookings of all Exams</h5>
@@ -61,7 +61,7 @@
     </div>
     <div class="col-md-4">
         <a href="{{url_for('examiner.pending_evaluations')}}" class="text-decoration-none">
-            <div class="card border-0 shadow-sm p-3">
+            <div class="card dashboard-card card-orange border-0 shadow-sm p-3">
             <div class="card-body ">
                 <h3 class="text-uppercase fw-semibold small">Pending Evaluations</h3>
                 <h5 class="fw-bold text-danger mb-0">{{ pe |length }}</h5>
@@ -71,10 +71,10 @@
     </div>
     <div class="col-md-4">
         <a href="{{url_for('examiner.completed_evaluations')}}" class="text-decoration-none">
-            <div class="card border-0 shadow-sm p-3">
-                <div class="card-body ">
+            <div class="card dashboard-card card-red border-0 shadow-sm  p-3">
+                <div class="card-body  ">
                     <h3 class="text-uppercase fw-semibold small">Completed Evaluations</h3>
-                    <h5 class="fw-bold text-primary mb-0">{{ ce |length}}</h5>
+                    <h5 class="fw-bold text-primary ">{{ ce |length}}</h5>
                 </div>
             </div>
         </a>

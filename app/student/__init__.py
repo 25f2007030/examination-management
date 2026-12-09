@@ -201,3 +201,27 @@ def booking_history():
         Booking.status.in_(['Completed', 'Cancelled'])
         ).order_by(Booking.booking_date.desc()).all()
     return render_template('student/booking_history.html',booking_his=booking_his)
+
+
+@student_bp.route('/exams/history')
+@student_required
+def exam_history():
+
+    exams = (
+        Booking.query
+        .join(Booking.slot)
+        .join(ExaminationSlot.examination)
+        .filter(
+            Booking.student_id == session['uid'],
+            Examination.status == 'Completed'
+        )
+        .order_by(ExaminationSlot.date.desc())
+        .all()
+    )
+
+    return render_template(
+        'student/exam_history.html',
+        exam_history=exams
+    )
+
+    

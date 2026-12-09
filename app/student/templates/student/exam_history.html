@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Exams History{% endblock %}
+{% block content %}
+<a href="{{url_for('student.dashboard')}}">Go Back</a>
+<div class="card">
+    <div class="card-heaader text-center mb-3 pt-3">
+        <h4 class="text-uppercase  fw-bold mb-2">Exams History</h4>
+        <p class="text-muted fw-semibold">List of all completed examinations</p>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-light">
+                    <tr>
+                        <th>SL No</th>
+                        <th>Exam</th>
+                        <th>Course</th>
+                        <th>Type</th>
+                        <th>Duration</th>
+                        <th>Total</th>
+                        <th>slot date</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in exam_history %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ booking.slot.examination.title }}</td>
+
+                        <td>{{ booking.slot.examination.course.name }}</td>
+
+                        <td>{{ booking.slot.examination.exam_type }}</td>
+
+                        <td>{{ booking.slot.examination.duration }}</td>
+
+                        <td>{{ booking.slot.examination.total_marks }}</td>
+
+                        <td>{{ booking.slot.date }}</td>
+
+                        
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            No completed examinations found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

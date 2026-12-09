@@ -87,8 +87,7 @@ def register():
             return redirect(url_for('auth.home'))
         except Exception as e:
             db.session.rollback()
-            print(e)
-            flash('Registration failed. Please try again.', 'danger')
+            flash('Registration failed.User may already exist, Please try again.', 'danger')
 
     return render_template('register.html')
 

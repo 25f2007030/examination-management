@@ -45,6 +45,10 @@
                     <span class="badge bg-secondary">{{ booking.status }}</span>
                 {% endif %}
             </td>
+        {% else %}
+        <tr>
+            <td colspan="8" class="text-center">No bookings done yet</td>
+        </tr>
             
         </tr>
         {% endfor %}

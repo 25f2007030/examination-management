@@ -33,6 +33,10 @@ main{
     background-color: #DCFCE7;
     color: #166534;
 }
+.card-red{
+    background-color: rgb(255, 242, 176);
+    color: black
+}
 
 .card-orange {
     background-color: #FFEDD5;

@@ -6,7 +6,7 @@ from werkzeug.security import generate_password_hash
 from app.auth.decorators import admin_required
 from sqlalchemy.orm import aliased
 from sqlalchemy import or_
-
+from sqlalchemy.exc import IntegrityError
 admin_bp=Blueprint('admin',__name__,template_folder='templates')
 
 @admin_bp.route('/dash')
@@ -36,6 +36,10 @@ def create_course():
         name=request.form.get("name")
         code=request.form.get("course_code")
         description=request.form.get('description')
+        existing=Course.query.filter_by(course_code=code).first()
+        if existing :
+            flash('Course code already exists ','danger')
+            return redirect(url_for('admin.courses'))
         course=Course(name=name,course_code=code,description=description)
         db.session.add(course)
         db.session.commit()
@@ -96,7 +100,7 @@ def create_exam():
         else:
             flash("INVALID TIMELINE",'danger')
             return redirect(url_for('admin.create_exam'))            
-    courses=Course.query.all()
+    courses=Course.query.filter_by(is_active=True).all()
     return render_template('cr_exam.html',courses=courses)
 
 @admin_bp.route('/edit/exam/<int:eid>', methods=['GET', 'POST'])
@@ -334,14 +338,26 @@ def create_examiner():
         specialization=request.form.get('spe')
         is_approved=request.form.get('is_approved')=="True"
         is_active=request.form.get('is_active')=="True"
+        existing_user = User.query.filter_by(email=email).first()
+
+        if existing_user:
+            flash('An account with this email already exists.', 'danger')
+            return redirect(url_for('admin.create_examiner'))
         user=User(name=name, email=email,password=ph,role='Examiner')
         db.session.add(user)
         db.session.flush()
         uid=user.id
         examiner=ExaminerProfile(examiner_id=uid,qualification=qualification,specialization=specialization,is_active=is_active,is_approved=is_approved)
         db.session.add(examiner)
-        db.session.commit()
-        return redirect(url_for('admin.examiners'))
+        try:
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            flash('This email is already registered.', 'danger')
+            return redirect(url_for('admin.create_examiner'))
+        flash('Examiner created successfully.', 'success')
+        return redirect(url_for('admin.examiners'))    
+        
     return render_template('cr_examiner.html')
 
 
